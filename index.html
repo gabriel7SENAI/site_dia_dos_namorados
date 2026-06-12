@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dia dos Namorados ❤️</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <h1>💖 Dia dos Namorados 💖</h1>
+
+        <img src="coracao.png" alt="Coração" />
+
+        <h2>Quer namorar comigo?</h2>
+
+        <div class="botoes">
+          <button id="btn-sim">SIM</button>
+          <button id="btn-nao">NÃO</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const btnNao = document.getElementById("btn-nao");
+      const btnSim = document.getElementById("btn-sim");
+      const container = document.querySelector(".container");
+
+      function moverBotao() {
+        btnNao.style.position = "absolute";
+
+        const larguraMax = container.clientWidth - btnNao.offsetWidth;
+        const alturaMax = container.clientHeight - btnNao.offsetHeight;
+
+        const x = Math.random() * larguraMax;
+        const y = Math.random() * alturaMax;
+
+        btnNao.style.left = `${x}px`;
+        btnNao.style.top = `${y}px`;
+      }
+
+      btnNao.addEventListener("mouseenter", moverBotao);
+      btnNao.addEventListener("touchstart", moverBotao);
+
+      btnSim.addEventListener("click", () => {
+        document.querySelector(".card").innerHTML = `
+        <h1>❤️ EBAAA! ❤️</h1>
+        <img src="coracao.png" alt="Coração">
+        <h2>Você aceitou! 😍</h2>
+      `;
+      });
+    </script>
+  </body>
+</html>
